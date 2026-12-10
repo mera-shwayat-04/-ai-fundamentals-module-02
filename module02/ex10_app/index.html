@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Day</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --ink: #2b2a27;
+    --muted: #7a766d;
+    --accent: #d9673b;
+    --accent-dark: #b9522a;
+    --ok: #3f8f5c;
+    --line: #e6e1d6;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+  }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .unit {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 14px 6px;
+    text-align: center;
+  }
+  .unit .num {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-dark);
+  }
+  .unit .lbl {
+    font-size: .8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .target { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
+  .arrived {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ok);
+    text-align: center;
+    padding: 18px 0;
+  }
+
+  /* Progress */
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .pct { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .count { color: var(--muted); font-size: .9rem; }
+  .bar {
+    height: 14px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .35s ease, background-color .35s ease;
+  }
+  .bar-fill.done { background: var(--ok); }
+
+  /* Tasks */
+  form { display: flex; gap: 8px; margin-bottom: 14px; }
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  input[type="text"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+  }
+  .add {
+    background: var(--accent);
+    color: #fff;
+    padding: 11px 18px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .add:hover { background: var(--accent-dark); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    border-top: 1px solid var(--line);
+  }
+  li:first-child { border-top: none; }
+  li input[type="checkbox"] {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--ok);
+    cursor: pointer;
+  }
+  li label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  li.checked label { text-decoration: line-through; color: var(--muted); }
+  .del {
+    background: transparent;
+    color: var(--muted);
+    width: 34px; height: 34px;
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+  .del:hover { background: #fbe9e2; color: var(--accent-dark); }
+  .empty { color: var(--muted); text-align: center; padding: 16px 0 6px; margin: 0; }
+
+  /* Phone width */
+  @media (max-width: 480px) {
+    .wrap { padding: 20px 12px 32px; }
+    h1 { font-size: 1.5rem; }
+    .card { padding: 16px; }
+    .countdown { grid-template-columns: repeat(2, 1fr); }
+    .unit .num { font-size: 1.8rem; }
+    form { flex-direction: column; }
+    .add { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📦 Moving Day</h1>
+  <p class="sub">Everything for the move, in one place.</p>
+
+  <section class="card">
+    <h2>Countdown</h2>
+    <div id="countdown" class="countdown">
+      <div class="unit"><span class="num" id="d">0</span><span class="lbl">Days</span></div>
+      <div class="unit"><span class="num" id="h">0</span><span class="lbl">Hours</span></div>
+      <div class="unit"><span class="num" id="m">0</span><span class="lbl">Minutes</span></div>
+      <div class="unit"><span class="num" id="s">0</span><span class="lbl">Seconds</span></div>
+    </div>
+    <p class="target" id="target"></p>
+  </section>
+
+  <section class="card">
+    <h2>Progress</h2>
+    <div class="progress-head">
+      <span class="pct" id="pct">0%</span>
+      <span class="count" id="count">0 of 0 tasks done</span>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Tasks</h2>
+    <form id="form" autocomplete="off">
+      <input type="text" id="newTask" placeholder="Add a task, e.g. Book the moving van" maxlength="200" aria-label="New task">
+      <button type="submit" class="add">Add</button>
+    </form>
+    <ul id="list"></ul>
+    <p class="empty" id="empty">No tasks yet. Add your first one above.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  // ---- Countdown: 5 weeks after 10 Dec 2026 = Thursday 14 Jan 2027, 08:00 local time
+  var MOVE_DATE = new Date(2027, 0, 14, 8, 0, 0);
+
+  document.getElementById('target').textContent =
+    'Move: ' + MOVE_DATE.toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    }) + ' at 8:00 am';
+
+  var elD = document.getElementById('d'),
+      elH = document.getElementById('h'),
+      elM = document.getElementById('m'),
+      elS = document.getElementById('s'),
+      cdBox = document.getElementById('countdown'),
+      timer;
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function tick() {
+    var diff = MOVE_DATE.getTime() - Date.now();
+    if (diff <= 0) {
+      cdBox.outerHTML = '<div class="arrived">🎉 It\'s moving day!</div>';
+      clearInterval(timer);
+      return;
+    }
+    var total = Math.floor(diff / 1000);
+    elD.textContent = Math.floor(total / 86400);
+    elH.textContent = pad(Math.floor((total % 86400) / 3600));
+    elM.textContent = pad(Math.floor((total % 3600) / 60));
+    elS.textContent = pad(total % 60);
+  }
+  tick();
+  timer = setInterval(tick, 1000);
+
+  // ---- Tasks (saved in localStorage)
+  var KEY = 'moving-app-tasks';
+  var tasks = load();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : [];
+      return Array.isArray(data) ? data : [];
+    } catch (e) { return []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) {}
+  }
+
+  var list = document.getElementById('list'),
+      empty = document.getElementById('empty'),
+      input = document.getElementById('newTask');
+
+  function render() {
+    list.innerHTML = '';
+    tasks.forEach(function (t) {
+      var li = document.createElement('li');
+      if (t.done) li.className = 'checked';
+
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'task-' + t.id;
+      cb.checked = t.done;
+      cb.addEventListener('change', function () {
+        t.done = cb.checked;
+        save(); render();
+      });
+
+      var label = document.createElement('label');
+      label.htmlFor = cb.id;
+      label.textContent = t.text;
+
+      var del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.title = 'Delete task';
+      del.setAttribute('aria-label', 'Delete "' + t.text + '"');
+      del.textContent = '×';
+      del.addEventListener('click', function () {
+        tasks = tasks.filter(function (x) { return x.id !== t.id; });
+        save(); render();
+      });
+
+      li.appendChild(cb);
+      li.appendChild(label);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+    empty.style.display = tasks.length ? 'none' : 'block';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var total = tasks.length;
+    var done = tasks.filter(function (t) { return t.done; }).length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('count').textContent =
+      done + ' of ' + total + ' task' + (total === 1 ? '' : 's') + ' done';
+    var fill = document.getElementById('barFill');
+    fill.style.width = pct + '%';
+    fill.classList.toggle('done', total > 0 && done === total);
+    document.getElementById('bar').setAttribute('aria-valuenow', pct);
+  }
+
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    tasks.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: text, done: false });
+    save(); render();
+    input.value = '';
+    input.focus();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

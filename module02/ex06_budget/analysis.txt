@@ -1,0 +1,51 @@
+1. SPENDING BY CATEGORY
+| Category                       | 3 months ago | 2 months ago | Last month | Total     |
+|--------------------------------|--------------|--------------|------------|-----------|
+| Housing (rent, parking, power) | 2,205.40     | 2,212.10     | 2,198.60   | 6,616.10  |
+| Food (supermarket, market)     | 570.95       | 847.60       | 578.60     | 1,997.15  |
+| Transport (pass, fuel)         | 164.40       | 208.80       | 164.40     | 537.60    |
+| Subscriptions (streaming, music, fitness, Galactic Prime) | 80.97 | 80.97 | 113.96 | 275.90 |
+| Telecom (broadband, 2 plans)   | 85.00        | 85.00        | 85.00      | 255.00    |
+| Insurance (2x home, spacecar)  | 134.00       | 134.00       | 134.00     | 402.00    |
+| Leisure & restaurants          | 232.00       | 102.90       | 72.00      | 406.90    |
+| Children & school              | 0.00         | 240.00       | 197.60     | 437.60    |
+| Health (pharmacy)              | 23.80        | 0.00         | 15.40      | 39.20     |
+| Moving (boxes)                 | 0.00         | 0.00         | 54.90      | 54.90     |
+| Total                          | 3,496.52     | 3,911.37     | 3,614.46   | 11,022.35 |
+
+Income: 6,000.00 per month (two salaries) -> 18,000.00 over 3 months. Average spending: 3,674.12 per month.
+Note: "2 months ago" Food includes a duplicate charge of 132.40 (see anomaly 2).
+
+2. ANOMALIES
+| Date | Label | Amount (€) | Problem |
+|------|-------|------------|---------|
+| Day 12, every month | DD STREAMGALAXY (x2) | 12.99 + 12.99 (then 15.99 + 12.99) | The same streaming service is debited twice every month: two subscriptions for one household. |
+| 2 months ago, day 14 | CARD HYPERION SUPERMARKET | 132.40 (x2) | Identical card payment, same shop, same day, same amount: the purchase was charged twice. Ask the bank/shop for a refund of 132.40. |
+| Last month, day 12 | DD STREAMGALAXY | 15.99 | One of the StreamGalaxy debits rose from 12.99 to 15.99 (+3.00, +23%) with no visible reason: unannounced price increase. |
+| Last month, day 14 | DD GALACTIC PRIME MONTHLY SUBSCRIPTION | 29.99 | New direct debit never seen before: unknown subscription, probably a free trial that turned into a paid plan. |
+| Days 7 and 8, every month | DD VOGON INSURANCE HOME + DD TOWEL INSURANCE HOME CONTENTS | 42.00 + 38.00 | Two home insurance contracts for the same home: the coverage overlaps, the household pays twice for the same risk. |
+
+3. SAVINGS
+| Saving | Calculation | Gain over a year (€) |
+|--------|-------------|----------------------|
+| Cancel the duplicate StreamGalaxy subscription (keep the 12.99 one, cancel the one now at 15.99) | 15.99 x 12 | 191.88 |
+| Cancel the unwanted Galactic Prime subscription | 29.99 x 12 | 359.88 |
+| Keep a single home insurance (keep Vogon home at 42.00, cancel Towel home contents after checking Vogon covers contents) | 38.00 x 12 | 456.00 |
+| Total |  | 1,007.76 |
+(+ one-off refund of the 132.40 duplicate supermarket charge.)
+
+4. MONTHLY BUDGET ON MAGRATHEA
+| Item | Monthly amount (€) | Comment |
+|-----------|--------------------|---------|
+| Rent | 1,650 | Charges included (was 2,050 rent + 60 parking). |
+| Electricity | 95 | Average of the 3 months (95.40 / 102.10 / 88.60). New contract to open at the new address. |
+| Food | 620 | 3-month average without the 132.40 duplicate charge. |
+| Transport | 85 | Fuel average. Light City transport pass x2 (96) dropped: only valid in Light City. Local transport on Magrathea to be checked. |
+| Insurance | 96 | Spacecar 54 + a single home insurance 42 (to transfer to the new address). |
+| Telecom | 85 | Broadband 35 + two phone plans 50. Move the broadband line. |
+| Subscriptions | 23 | StreamGalaxy 12.99 + Babel Music 9.99. Dropped: Zaphod Fitness Club Light City (45), duplicate StreamGalaxy, Galactic Prime. |
+| Leisure & restaurants | 135 | 3-month average. |
+| Children & school | 110 | Based on the Light City school canteen; new school's canteen price to confirm. |
+| Health | 15 | Pharmacy average. |
+| Light City Residence parking | 0 | Linked to the Light City residence, cancelled. |
+| Total | 2,914 | vs 3,674 average today: about 760 less per month, leaving ~3,086 of the 6,000 income. |
